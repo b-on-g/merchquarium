@@ -647,7 +647,7 @@ declare namespace $ {
      * Gap in CSS
      * @see https://page.hyoo.ru/#!=msdb74_bm7nsq
      */
-    let $mol_gap: Record<"text" | "blur" | "block" | "round" | "page" | "space" | "emoji", $mol_style_func<"var", unknown>>;
+    let $mol_gap: Record<"text" | "blur" | "page" | "block" | "round" | "space" | "emoji", $mol_style_func<"var", unknown>>;
 }
 
 declare namespace $ {
@@ -46015,7 +46015,7 @@ declare namespace $ {
 		ReturnType< $mol_frame['title'] >
 	>
 	type $mol_frame__uri_giper_baza_app_3 = $mol_type_enforce<
-		string
+		ReturnType< $giper_baza_app['info_page'] >
 		,
 		ReturnType< $mol_frame['uri'] >
 	>
@@ -46037,6 +46037,7 @@ declare namespace $ {
 	export class $giper_baza_app extends $mol_book2_catalog {
 		Source( ): $mol_link_source
 		Status( ): $giper_baza_status
+		info_page( next?: string ): string
 		Info( ): $mol_frame
 		Glob( ): $giper_baza_glob_book
 		Stat( ): $giper_baza_app_stat_list
@@ -46059,6 +46060,7 @@ declare namespace $ {
 declare namespace $.$$ {
     class $giper_baza_app extends $.$giper_baza_app {
         auto(): never[];
+        info_page(next?: string): string;
     }
 }
 
@@ -46872,13 +46874,18 @@ declare namespace $ {
         name: string;
         pointer: string;
     };
-    /** Opens Giper ID popup, sends app Pass and resolves with Pointer to granted Land */
-    function $bog_id_login(provider: string, pass: string, scope: string): Promise<$bog_id_login_grant>;
+    type $bog_id_login_given = $bog_id_login_grant & {
+        pack: ArrayBuffer | null;
+    };
+    /** Opens Giper ID popup, sends app Pass and resolves with Pointer to granted Land and Pack of its Units */
+    function $bog_id_login(provider: string, pass: string, scope: string): Promise<$bog_id_login_given>;
 }
 
 declare namespace $ {
     /** Resolves Pointer from Giper ID grant to current data Land */
     function $bog_id_land(this: $, pointer: string): $giper_baza_land | null;
+    /** Puts Units from Giper ID popup to local Base, so granted Land is readable without master */
+    function $bog_id_land_take(this: $, given: $bog_id_login_given): $bog_id_login_grant;
     /** Has Land got everything that master knows */
     function $bog_id_land_synced(this: $, str: string): boolean;
     /** What master really has for Land, asked by separate connection */

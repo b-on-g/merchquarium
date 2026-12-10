@@ -5646,7 +5646,7 @@ declare namespace $ {
          * Priority: time > lord > tick
          */
         static compare(left: $giper_baza_unit_base | undefined, right: $giper_baza_unit_base | undefined): number;
-        static narrow(buf: ArrayBuffer): $giper_baza_auth_pass | $giper_baza_unit_sand | $giper_baza_unit_seal | $giper_baza_unit_gift;
+        static narrow(buf: ArrayBuffer): $giper_baza_auth_pass | $giper_baza_unit_seal | $giper_baza_unit_gift | $giper_baza_unit_sand;
         constructor(buffer: ArrayBuffer, byteOffset?: number, byteLength?: number);
         kind(next?: keyof typeof $giper_baza_unit_kind): Exclude<keyof typeof $giper_baza_unit_kind, 'pass'>;
         choose<Res>(ways: {
@@ -39873,13 +39873,18 @@ declare namespace $ {
         name: string;
         pointer: string;
     };
-    /** Opens Giper ID popup, sends app Pass and resolves with Pointer to granted Land */
-    function $bog_id_login(provider: string, pass: string, scope: string): Promise<$bog_id_login_grant>;
+    type $bog_id_login_given = $bog_id_login_grant & {
+        pack: ArrayBuffer | null;
+    };
+    /** Opens Giper ID popup, sends app Pass and resolves with Pointer to granted Land and Pack of its Units */
+    function $bog_id_login(provider: string, pass: string, scope: string): Promise<$bog_id_login_given>;
 }
 
 declare namespace $ {
     /** Resolves Pointer from Giper ID grant to current data Land */
     function $bog_id_land(this: $, pointer: string): $giper_baza_land | null;
+    /** Puts Units from Giper ID popup to local Base, so granted Land is readable without master */
+    function $bog_id_land_take(this: $, given: $bog_id_login_given): $bog_id_login_grant;
     /** Has Land got everything that master knows */
     function $bog_id_land_synced(this: $, str: string): boolean;
     /** What master really has for Land, asked by separate connection */
