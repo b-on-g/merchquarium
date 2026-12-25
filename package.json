@@ -1,6 +1,6 @@
 {
   "name": "bog_merchquarium_app",
-  "version": "0.0.20261224143648",
+  "version": "0.0.20261225142935",
   "exports": {
     "node": {
       "import": "./node.mjs",
